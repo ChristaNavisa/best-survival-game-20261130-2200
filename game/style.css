@@ -1,0 +1,72 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0c1a12; height: 100%; overflow: hidden;
+  font-family: "Trebuchet MS", Verdana, sans-serif; color: #f3e9c8; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto;
+  box-shadow: 0 0 60px #000; }
+#game { display: block; width: 1280px; height: 720px; background: #2e6b34; cursor: crosshair; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#vitals { position: absolute; top: 12px; left: 12px; width: 260px;
+  background: rgba(20, 26, 16, 0.72); border: 2px solid #8a6d3b; border-radius: 10px;
+  padding: 10px 12px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.bar-label { width: 78px; font-size: 14px; font-weight: bold; text-shadow: 1px 1px 2px #000; }
+.bar { flex: 1; height: 14px; background: #1c2417; border: 1px solid #6b5432; border-radius: 7px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.25s; }
+.fill.health { background: linear-gradient(#ff6b5e, #c0392b); }
+.fill.hunger { background: linear-gradient(#ffb347, #e67e22); }
+.fill.warmth { background: linear-gradient(#ffd94d, #f39c12); }
+.bar-num { width: 30px; text-align: right; font-size: 13px; font-weight: bold; }
+
+#clock { position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  text-align: center; background: rgba(20, 26, 16, 0.72); border: 2px solid #8a6d3b;
+  border-radius: 10px; padding: 8px 18px; }
+#day-label { font-size: 18px; font-weight: bold; letter-spacing: 1px; }
+#time-dial { font-size: 26px; line-height: 1.1; }
+#phase-label { font-size: 13px; color: #ffe9a8; }
+
+#inventory { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+.inv-slot { min-width: 56px; text-align: center; background: rgba(20, 26, 16, 0.78);
+  border: 2px solid #8a6d3b; border-radius: 8px; padding: 6px 4px 4px; }
+.inv-slot .icon { font-size: 22px; display: block; }
+.inv-slot .count { font-size: 16px; font-weight: bold; }
+.inv-slot .name { font-size: 10px; color: #d8c690; display: block; }
+.inv-slot.empty { opacity: 0.45; }
+
+#objective { position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%);
+  background: rgba(20, 26, 16, 0.78); border: 2px solid #8a6d3b; border-radius: 8px;
+  padding: 7px 16px; font-size: 15px; white-space: nowrap; }
+#toast { position: absolute; bottom: 108px; left: 50%; transform: translateX(-50%);
+  font-size: 16px; font-weight: bold; color: #ffe9a8; text-shadow: 1px 1px 3px #000;
+  opacity: 0; transition: opacity 0.3s; }
+#toast.show { opacity: 1; }
+
+#buildbar { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; align-items: stretch; pointer-events: auto; }
+.build-slot { background: rgba(20, 26, 16, 0.82); border: 2px solid #8a6d3b; border-radius: 8px;
+  padding: 6px 10px; font-size: 14px; cursor: pointer; text-align: center; min-width: 104px; }
+.build-slot b { background: #8a6d3b; border-radius: 4px; padding: 0 6px; margin-right: 4px; }
+.build-slot span { display: block; font-size: 12px; color: #d8c690; margin-top: 2px; }
+.build-slot.selected { border-color: #ffd94d; background: rgba(80, 64, 16, 0.9); }
+.build-slot.cant { opacity: 0.5; }
+.build-hint { align-self: center; font-size: 12px; color: #e8d9a0; max-width: 190px;
+  text-shadow: 1px 1px 2px #000; }
+
+/* ---------- Screens ---------- */
+#title-screen, #end-screen { position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at center, rgba(30, 52, 28, 0.88), rgba(8, 16, 10, 0.96)); }
+#title-screen h1, #end-screen h1 { font-size: 64px; letter-spacing: 4px; color: #ffb347;
+  text-shadow: 0 0 24px #ff7b00, 2px 2px 0 #7a3c00; }
+.tagline { font-size: 20px; margin: 12px 0 20px; color: #ffe9a8; }
+.howto { font-size: 17px; line-height: 1.7; }
+.howto b { color: #ffd94d; }
+.controls { margin-top: 18px; font-size: 14px; color: #cfe3b8; }
+#start-btn, #restart-btn { margin-top: 26px; font-size: 22px; font-weight: bold;
+  background: linear-gradient(#ffb347, #e67e22); color: #2a1a05; border: 3px solid #ffd94d;
+  border-radius: 12px; padding: 12px 34px; cursor: pointer; }
+#start-btn:hover, #restart-btn:hover { filter: brightness(1.15); }
+.goal { margin-top: 18px; font-size: 15px; font-style: italic; color: #d8c690; }
+#end-text { font-size: 19px; margin-top: 14px; max-width: 640px; line-height: 1.6; }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Isle — Survive the Night</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="vitals">
+      <div class="bar-row"><span class="bar-label">❤ Health</span><div class="bar"><div id="health-fill" class="fill health"></div></div><span id="health-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🍖 Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🔥 Warmth</span><div class="bar"><div id="warmth-fill" class="fill warmth"></div></div><span id="warmth-num" class="bar-num">100</span></div>
+    </div>
+
+    <div id="clock">
+      <div id="day-label">Day 1</div>
+      <div id="time-dial"><div id="sun-moon">☀</div></div>
+      <div id="phase-label">Morning</div>
+    </div>
+
+    <div id="inventory"></div>
+
+    <div id="objective">Gather wood &amp; stone before dark — build a campfire!</div>
+    <div id="toast"></div>
+
+    <div id="buildbar">
+      <div class="build-slot" data-build="campfire"><b>1</b> 🔥 Campfire<span>5🪵 3🪨</span></div>
+      <div class="build-slot" data-build="shelter"><b>2</b> 🏠 Shelter<span>8🪵</span></div>
+      <div class="build-slot" data-build="fence"><b>3</b> 🪵 Fence<span>3🪵</span></div>
+      <div class="build-slot" data-build="barrel"><b>4</b> 🛢 Barrel<span>4🪵 2🪨</span></div>
+      <div class="build-hint">Click a slot, then click the ground to build · E eat · Q drink · C cook · R sleep</div>
+    </div>
+  </div>
+
+  <div id="title-screen">
+    <h1>🔥 EMBER ISLE</h1>
+    <p class="tagline">A stranded farmer. One small island. Three long nights.</p>
+    <p class="howto">
+      Gather <b>wood</b>, <b>stone</b>, <b>berries</b> and <b>fish</b> by day.<br>
+      Build a <b>campfire</b>, <b>shelter</b>, <b>fence</b> and <b>rain barrel</b> before dark.<br>
+      At night the <b>wolves</b> come. Your axe — and your fire — answer.
+    </p>
+    <p class="controls">WASD move · Click gather / attack · 1–4 build · E eat · Q drink · C cook · R sleep · P pause</p>
+    <button id="start-btn">▶ Start surviving</button>
+    <p class="goal">Survive 3 nights to win. Don't let hunger — or the wolves — get you.</p>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <h1 id="end-title">You survived!</h1>
+    <p id="end-text"></p>
+    <button id="restart-btn">↻ Play again</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
